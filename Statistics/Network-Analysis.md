@@ -297,7 +297,7 @@ unique(annot$colortable$struct_names)
 
 ## See Also
 
-- [GLM Analysis](GLM-Analysis.md) - Vertex-level regression
-- [PCA Analysis](PCA-Analysis.md) - Dimensionality reduction
-- [Code Reuse](../Code-Reuse.md) - Adapting network analysis
-- [Analysis Configs](../Configuration/Analysis-Configs.md) - Configuration reference
+- [GLM Analysis](GLM-Analysis) - Vertex-level regression
+- [PCA Analysis](PCA-Analysis) - Dimensionality reduction
+- [Code Reuse](Code-Reuse) - Adapting network analysis
+- [Analysis Configs](Analysis-Configs) - Configuration reference

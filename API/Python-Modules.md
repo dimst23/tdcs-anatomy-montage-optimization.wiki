@@ -130,5 +130,5 @@ python src/2-analysis/3-simulation/main_sim.py \
 
 ## See Also
 
-- [Simulation Settings](../Configuration/Simulation-Settings.md) - Simulation configuration
-- [R Functions](R-Functions.md) - R function reference
+- [Simulation Settings](Simulation-Settings) - Simulation configuration
+- [R Functions](R-Functions) - R function reference

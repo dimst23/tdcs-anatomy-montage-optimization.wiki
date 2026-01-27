@@ -238,7 +238,7 @@ All configs follow this pattern:
 1. Update JSON schema (if using validation)
 2. Update `settings_parser.r` to extract new options
 3. Update relevant module to use new options
-4. Document in [Analysis Configs](Configuration/Analysis-Configs.md)
+4. Document in [Analysis Configs](Analysis-Configs)
 
 ## HPC Integration
 
@@ -456,7 +456,7 @@ docs/
 1. Use GitHub-flavored Markdown
 2. Include mermaid diagrams for complex workflows
 3. Provide code examples with syntax highlighting
-4. Cross-reference related pages with `[Page Name](path/Page-Name.md)`
+4. Cross-reference related pages with `[Page Name](Page-Name)` (GitHub Wiki format)
 5. Keep API documentation synchronized with code
 
 ### Updating Documentation

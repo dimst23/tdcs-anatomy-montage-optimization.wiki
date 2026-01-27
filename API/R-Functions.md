@@ -203,7 +203,7 @@ Generate scree plot of variance explained.
 
 ## See Also
 
-- [GLM Analysis](../Statistics/GLM-Analysis.md) - GLM documentation
-- [Network Analysis](../Statistics/Network-Analysis.md) - Network documentation
-- [PCA Analysis](../Statistics/PCA-Analysis.md) - PCA documentation
-- [Python Modules](Python-Modules.md) - Python reference
+- [GLM Analysis](GLM-Analysis) - GLM documentation
+- [Network Analysis](Network-Analysis) - Network documentation
+- [PCA Analysis](PCA-Analysis) - PCA documentation
+- [Python Modules](Python-Modules) - Python reference

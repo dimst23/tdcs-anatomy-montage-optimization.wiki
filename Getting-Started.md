@@ -238,7 +238,7 @@ The repository includes population-level statistics in `data/` for exploratory a
 }
 ```
 
-See [Simulation Settings](Configuration/Simulation-Settings.md) and [Analysis Configs](Configuration/Analysis-Configs.md) for detailed documentation.
+See [Simulation Settings](Simulation-Settings) and [Analysis Configs](Analysis-Configs) for detailed documentation.
 
 ## HPC Setup (Optional)
 
@@ -313,6 +313,6 @@ poetry install
 
 ## Next Steps
 
-- [Reproducing Results](Reproducing-Results.md) - Run the complete analysis pipeline
-- [Code Reuse](Code-Reuse.md) - Extract components for your own research
-- [Pipeline Overview](Pipeline-Overview.md) - Understand the architecture in detail
+- [Reproducing Results](Reproducing-Results) - Run the complete analysis pipeline
+- [Code Reuse](Code-Reuse) - Extract components for your own research
+- [Pipeline Overview](Pipeline-Overview) - Understand the architecture in detail

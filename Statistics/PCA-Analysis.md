@@ -281,7 +281,7 @@ summary(pca_result)
 
 ## See Also
 
-- [GLM Analysis](GLM-Analysis.md) - Regression modeling
-- [Network Analysis](Network-Analysis.md) - Parcellation-based analysis
-- [Code Reuse](../Code-Reuse.md) - Using PCA tools in your research
-- [Reproducing Results](../Reproducing-Results.md) - Full reproduction guide
+- [GLM Analysis](GLM-Analysis) - Regression modeling
+- [Network Analysis](Network-Analysis) - Parcellation-based analysis
+- [Code Reuse](Code-Reuse) - Using PCA tools in your research
+- [Reproducing Results](Reproducing-Results) - Full reproduction guide

@@ -261,7 +261,7 @@ Indicates random effects variance near zero:
 
 ## See Also
 
-- [Network Analysis](Network-Analysis.md) - Parcellation-based analysis
-- [PCA Analysis](PCA-Analysis.md) - Dimensionality reduction
-- [Analysis Configs](../Configuration/Analysis-Configs.md) - Full configuration reference
-- [Code Reuse](../Code-Reuse.md) - Adapting GLM for your research
+- [Network Analysis](Network-Analysis) - Parcellation-based analysis
+- [PCA Analysis](PCA-Analysis) - Dimensionality reduction
+- [Analysis Configs](Analysis-Configs) - Full configuration reference
+- [Code Reuse](Code-Reuse) - Adapting GLM for your research

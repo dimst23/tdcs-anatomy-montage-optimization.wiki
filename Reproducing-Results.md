@@ -30,7 +30,7 @@ flowchart LR
 
 Before starting, ensure you have:
 
-1. Completed [Getting Started](Getting-Started.md) setup
+1. Completed [Getting Started](Getting-Started) setup
 2. Access to MRI data (HCP-Aging or your own dataset)
 3. Sufficient storage (~50GB per subject for full pipeline)
 4. HPC access recommended for large-scale processing
@@ -399,6 +399,6 @@ renv::restore()
 
 ## Next Steps
 
-- [Code Reuse](Code-Reuse.md) - Adapt components for your own research
-- [GLM Analysis](Statistics/GLM-Analysis.md) - Detailed GLM documentation
-- [PCA Analysis](Statistics/PCA-Analysis.md) - PCA methodology details
+- [Code Reuse](Code-Reuse) - Adapt components for your own research
+- [GLM Analysis](GLM-Analysis) - Detailed GLM documentation
+- [PCA Analysis](PCA-Analysis) - PCA methodology details

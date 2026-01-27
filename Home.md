@@ -16,15 +16,15 @@ This documentation is designed for researchers who want to:
 
 | I want to... | Go to... |
 |--------------|----------|
-| Set up the environment | [Getting Started](Getting-Started.md) |
-| Understand the pipeline architecture | [Pipeline Overview](Pipeline-Overview.md) |
-| Reproduce the publication results | [Reproducing Results](Reproducing-Results.md) |
-| Use code components in my own project | [Code Reuse](Code-Reuse.md) |
-| Run GLM analysis | [GLM Analysis](Statistics/GLM-Analysis.md) |
-| Analyze network-level effects | [Network Analysis](Statistics/Network-Analysis.md) |
-| Perform PCA on E-field data | [PCA Analysis](Statistics/PCA-Analysis.md) |
-| Configure simulations | [Simulation Settings](Configuration/Simulation-Settings.md) |
-| Understand the codebase (maintainers) | [Maintainers Guide](Maintainers-Guide.md) |
+| Set up the environment | [Getting Started](Getting-Started) |
+| Understand the pipeline architecture | [Pipeline Overview](Pipeline-Overview) |
+| Reproduce the publication results | [Reproducing Results](Reproducing-Results) |
+| Use code components in my own project | [Code Reuse](Code-Reuse) |
+| Run GLM analysis | [GLM Analysis](GLM-Analysis) |
+| Analyze network-level effects | [Network Analysis](Network-Analysis) |
+| Perform PCA on E-field data | [PCA Analysis](PCA-Analysis) |
+| Configure simulations | [Simulation Settings](Simulation-Settings) |
+| Understand the codebase (maintainers) | [Maintainers Guide](Maintainers-Guide) |
 
 ## Scientific Context
 

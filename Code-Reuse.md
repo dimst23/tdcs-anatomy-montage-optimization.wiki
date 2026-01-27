@@ -496,7 +496,7 @@ conflict_prefer("select", "dplyr")
 
 ## Next Steps
 
-- [GLM Analysis](Statistics/GLM-Analysis.md) - Detailed GLM methodology
-- [Network Analysis](Statistics/Network-Analysis.md) - Network analysis details
-- [Simulation Settings](Configuration/Simulation-Settings.md) - Full simulation options
-- [Maintainers Guide](Maintainers-Guide.md) - For code contributors
+- [GLM Analysis](GLM-Analysis) - Detailed GLM methodology
+- [Network Analysis](Network-Analysis) - Network analysis details
+- [Simulation Settings](Simulation-Settings) - Full simulation options
+- [Maintainers Guide](Maintainers-Guide) - For code contributors
