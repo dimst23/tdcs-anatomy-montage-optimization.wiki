@@ -16,15 +16,15 @@ This documentation is designed for researchers who want to:
 
 | I want to... | Go to... |
 |--------------|----------|
-| Set up the environment | [[Getting-Started]] |
-| Understand the pipeline architecture | [[Pipeline-Overview]] |
-| Reproduce the publication results | [[Reproducing-Results]] |
-| Use code components in my own project | [[Code-Reuse]] |
-| Run GLM analysis | [[Statistics/GLM-Analysis]] |
-| Analyze network-level effects | [[Statistics/Network-Analysis]] |
-| Perform PCA on E-field data | [[Statistics/PCA-Analysis]] |
-| Configure simulations | [[Configuration/Simulation-Settings]] |
-| Understand the codebase (maintainers) | [[Maintainers-Guide]] |
+| Set up the environment | [Getting Started](Getting-Started.md) |
+| Understand the pipeline architecture | [Pipeline Overview](Pipeline-Overview.md) |
+| Reproduce the publication results | [Reproducing Results](Reproducing-Results.md) |
+| Use code components in my own project | [Code Reuse](Code-Reuse.md) |
+| Run GLM analysis | [GLM Analysis](Statistics/GLM-Analysis.md) |
+| Analyze network-level effects | [Network Analysis](Statistics/Network-Analysis.md) |
+| Perform PCA on E-field data | [PCA Analysis](Statistics/PCA-Analysis.md) |
+| Configure simulations | [Simulation Settings](Configuration/Simulation-Settings.md) |
+| Understand the codebase (maintainers) | [Maintainers Guide](Maintainers-Guide.md) |
 
 ## Scientific Context
 
@@ -135,14 +135,28 @@ The repository includes population-level statistics for researchers who want to:
 
 ## Citation
 
-If you use this code or data, please cite:
+If you use this code or data, please cite both the publication and the software:
 
+### Publication
 ```bibtex
 @article{stoupis2025anatomy,
   title={Anatomy-informed recommendations for electrode montage and shape
          in electrical stimulation methods: A tDCS case study},
   author={Stoupis, Dimitrios and Assecondi, Sara},
   year={2025}
+}
+```
+
+### Software
+```bibtex
+@misc{stoupis_sara_software_2025,
+  doi = {10.5281/ZENODO.17701802},
+  url = {https://zenodo.org/doi/10.5281/zenodo.17701802},
+  author = {Dimitrios Stoupis},
+  title = {{tDCS Anatomy-Based Montage Analysis Pipeline v1.0.1}},
+  publisher = {Zenodo},
+  year = {2025},
+  copyright = {MIT License}
 }
 ```
 

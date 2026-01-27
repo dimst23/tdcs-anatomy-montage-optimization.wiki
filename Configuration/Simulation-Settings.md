@@ -104,5 +104,5 @@ sbatch --array=1-100%10 src/hpc/simulation_array.sh
 
 ## See Also
 
-- [[Pipeline-Overview]] - Overall workflow
-- [[Configuration/Analysis-Configs]] - Statistical analysis configuration
+- [Pipeline Overview](../Pipeline-Overview.md) - Overall workflow
+- [Analysis Configs](Analysis-Configs.md) - Statistical analysis configuration

@@ -167,7 +167,7 @@ Mapping files define parcel-to-network assignments:
 
 ## See Also
 
-- [[Statistics/GLM-Analysis]] - GLM module documentation
-- [[Statistics/Network-Analysis]] - Network module documentation
-- [[Statistics/PCA-Analysis]] - PCA module documentation
-- [[Configuration/Simulation-Settings]] - Simulation configuration
+- [GLM Analysis](../Statistics/GLM-Analysis.md) - GLM module documentation
+- [Network Analysis](../Statistics/Network-Analysis.md) - Network module documentation
+- [PCA Analysis](../Statistics/PCA-Analysis.md) - PCA module documentation
+- [Simulation Settings](Simulation-Settings.md) - Simulation configuration

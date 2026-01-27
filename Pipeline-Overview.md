@@ -330,6 +330,6 @@ graph TD
 
 ## Next Steps
 
-- [[Getting-Started]] - Set up your environment
-- [[Reproducing-Results]] - Run the complete pipeline
-- [[Code-Reuse]] - Adapt components for your research
+- [Getting Started](Getting-Started.md) - Set up your environment
+- [Reproducing Results](Reproducing-Results.md) - Run the complete pipeline
+- [Code Reuse](Code-Reuse.md) - Adapt components for your research
