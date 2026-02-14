@@ -1,33 +1,34 @@
-### [Home](Home)
+### 🏠 [Home](Home)
 
 ---
 
-**Getting Started**
+📖 **Getting Started**
 
 - [Environment Setup](Getting-Started)
 - [Pipeline Overview](Pipeline-Overview)
 
-**Guides**
+🧭 **Guides**
 
 - [Reproducing Results](Reproducing-Results)
 - [Code Reuse](Code-Reuse)
 
-**Statistical Analysis**
+📊 **Statistical Analysis**
 
 - [GLM Analysis](GLM-Analysis)
 - [Network Analysis](Network-Analysis)
 - [PCA Analysis](PCA-Analysis)
 
-**Configuration**
+⚙️ **Configuration**
 
 - [Simulation Settings](Simulation-Settings)
 - [Analysis Configs](Analysis-Configs)
 
-**API Reference**
+📦 **API Reference**
 
 - [Python Modules](Python-Modules)
 - [R Functions](R-Functions)
 
 ---
 
-**[Maintainers Guide](Maintainers-Guide)**
+### 🔧 [Maintainers Guide](Maintainers-Guide)
+Development setup, conventions & architecture
