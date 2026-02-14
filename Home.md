@@ -10,7 +10,9 @@ Welcome to the documentation for the tDCS Anatomy-Based Montage Optimization pip
 This documentation is designed for researchers who want to:
 
 - **[Reproduce results](Reproducing-Results)** - Run the complete pipeline to replicate the study findings
-- **[Reuse code components](Code-Reuse)** - Adapt specific modules for your own tDCS research
+- **[Reuse code components](Code-Reuse)** - Adapt specific modules for your own research
+
+> **Not working in brain stimulation?** The statistical modules (GLM, network analysis, PCA) are JSON-configured, domain-agnostic R tools that operate on generic multivariate data. See the [Code Reuse](Code-Reuse) guide for how to adapt them to any workflow involving spatially distributed data.
 
 ## Quick Navigation
 
