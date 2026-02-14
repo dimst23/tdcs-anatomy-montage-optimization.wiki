@@ -66,11 +66,13 @@ Defines which simulation outputs to analyze:
 | Field | Description |
 |-------|-------------|
 | `field.type` | Field component to analyze (key = file suffix, value = display name) |
-| `field.scale_factor` | Multiply E-field values (e.g., 2 for 2mA stimulation) |
+| `field.scale_factor` | Multiply E-field values (e.g., 2 for 2mA stimulation). See note below |
 | `space_type` | Template space and smoothing |
 | `simulation_types` | Montage configs to include (key = directory name, value = display name) |
 | `paths.data` | Location of per-subject fsaverage data (relative to BASE_DATA_DIR) |
 | `paths.subjects` | Subject list file |
+
+> **Note on scale factor linearity:** Linear scaling of the E-field is valid because SimNIBS solves the Laplace equation, which is linear with respect to the injected current. A simulation run at 1 mA can therefore be scaled to any other current intensity by simple multiplication. However, this linear relationship does **not** hold when anisotropic conductivity tensors are used or when a different (non-linear) solver is employed. In those cases, the simulation must be run with the actual intended current value.
 
 ### Network
 

@@ -122,6 +122,8 @@ Rscript networks/main.r \
 | `network.networks_to_plot_dist` | Networks for detailed plots | Array of network names |
 | `simulation.field_scale_factor` | Current scaling | Multiply E-field (e.g., 2 for 2mA) |
 
+> **Note on scale factor linearity:** Linear scaling is valid because SimNIBS solves the Laplace equation, which is linear with respect to injected current. This does **not** hold when anisotropic conductivity tensors are used or with a non-linear solver. In those cases, run the simulation with the actual intended current value.
+
 ## Network Mappings
 
 Network mapping files define display names for network abbreviations and exclusion rules:
