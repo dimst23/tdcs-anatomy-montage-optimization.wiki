@@ -151,14 +151,17 @@ If you use this code or data, please cite both the publication and the software:
 
 ### Software
 ```bibtex
-@misc{stoupis_sara_software_2025,
-  doi = {10.5281/ZENODO.17701802},
-  url = {https://zenodo.org/doi/10.5281/zenodo.17701802},
-  author = {Dimitrios Stoupis},
-  title = {{tDCS Anatomy-Based Montage Analysis Pipeline v1.0.1}},
-  publisher = {Zenodo},
-  year = {2025},
-  copyright = {MIT License}
+@software{dimitrios_stoupis_2026_17701802,
+  author       = {Dimitrios Stoupis},
+  title        = {{dimst23/tdcs-anatomy-montage-optimization: tDCS
+                   Anatomy-Based Montage Analysis Pipeline v1.1.0
+                  }},
+  month        = jan,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.1.0},
+  doi          = {10.5281/zenodo.17701802},
+  url          = {https://doi.org/10.5281/zenodo.17701802},
 }
 ```
 
