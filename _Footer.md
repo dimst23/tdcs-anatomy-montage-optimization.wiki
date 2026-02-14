@@ -1,0 +1,1 @@
+Stoupis & Assecondi (2026) | [Repository](https://github.com/dimst23/tdcs-anatomy-montage-optimization) | [Issues](https://github.com/dimst23/tdcs-anatomy-montage-optimization/issues) | [MIT License](https://github.com/dimst23/tdcs-anatomy-montage-optimization/blob/main/LICENSE)
