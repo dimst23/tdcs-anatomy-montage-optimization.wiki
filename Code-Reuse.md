@@ -22,11 +22,11 @@ The simulation module provides a clean interface to SimNIBS for running tDCS sim
 #### Minimal Example
 
 ```python
-# my_simulation.py
+# my_simulation.py — run from src/2-analysis/3-simulation/
 import json
 from pathlib import Path
-from src.analysis.simulation.models import SimulationSettings
-from src.analysis.simulation.main_sim import run_simulation
+from models import SimulationSettings
+from main_sim import main
 
 # Load configuration
 config = {
@@ -50,7 +50,7 @@ config = {
 }
 
 settings = SimulationSettings(**config["simulation"])
-run_simulation("/path/to/m2m_subject", settings)
+sim_sessions = main(settings, Path("/path/to/m2m_subject"))
 ```
 
 #### Custom Montage Configuration
@@ -217,17 +217,18 @@ network_stats <- efield_data %>%
 Use provided parcellation mappings:
 
 ```json
-// config/3-statistics/network_mappings/Schaefer2018_500Parcels_17Networks_order.json
+// config/3-statistics/network_mappings/Schaefer2018_100Parcels_7Networks_order.json
 {
-  "networks": {
-    "Visual": ["VisCent", "VisPeri"],
-    "SomMot": ["SomMotA", "SomMotB"],
-    "DorsAttn": ["DorsAttnA", "DorsAttnB"],
-    "SalVentAttn": ["SalVentAttnA", "SalVentAttnB"],
-    "Limbic": ["Limbic"],
-    "Control": ["ContA", "ContB", "ContC"],
-    "Default": ["DefaultA", "DefaultB", "DefaultC"]
-  }
+  "network_names_map": {
+    "Cont": "Executive Control",
+    "Default": "Default Mode",
+    "DorsAttn": "Dorsal Attention",
+    "SalVentAttn": "Ventral Attention",
+    "SomMot": "Somato-Motor",
+    "Vis": "Visual",
+    "Limbic": "Limbic"
+  },
+  "exclusion": ["Background+FreeSurfer"]
 }
 ```
 
@@ -476,11 +477,11 @@ for (i in seq(1, nrow(data), chunk_size)) {
 ### Import Errors
 
 ```python
-# Add to Python path if needed
+# Add simulation module to Python path if needed
 import sys
-sys.path.insert(0, "/path/to/tdcs-anatomy-montage-optimization")
+sys.path.insert(0, "/path/to/tdcs-anatomy-montage-optimization/src/2-analysis/3-simulation")
 
-from src.analysis.simulation.models import SimulationSettings
+from models import SimulationSettings
 ```
 
 ### R Package Conflicts

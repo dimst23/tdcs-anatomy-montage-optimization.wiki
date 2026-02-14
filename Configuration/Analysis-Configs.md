@@ -6,6 +6,8 @@ This document describes the JSON configuration format for statistical analyses (
 
 Analysis configurations control the R-based statistical modules. Configuration files are located in `config/3-statistics/data_analysis/`.
 
+All analysis configs share common sections (`general`, `simulation`, `network`, `figure`) and add module-specific sections.
+
 ## Path Resolution
 
 Paths in configuration files follow these conventions:
@@ -13,157 +15,180 @@ Paths in configuration files follow these conventions:
 - **No prefix**: Relative to `BASE_DATA_DIR` argument
 - **`./` prefix**: Relative to current working directory
 
-## GLM Configuration
+## Common Sections
 
-### Example
+### General
 
 ```json
 {
-  "analysis": {
-    "type": "glm",
-    "scope": "within"
-  },
-  "data": {
-    "dependent_variable": "Emagn",
-    "regressors": [
-      "cortical_thickness",
-      "lgi",
-      "csf_thickness",
-      "skull_thickness"
+  "general": {
+    "paths": {
+      "fsaverage_template": "/opt/freesurfer/subjects/fsaverage"
+    },
+    "cortex_only": true,
+    "statistic": "z_fdr",
+    "inverse_log": false
+  }
+}
+```
+
+| Field | Description | Values |
+|-------|-------------|--------|
+| `cortex_only` | Restrict analysis to cortical parcels | Boolean |
+| `statistic` | Output statistic type | `"z_fdr"`, `"z_raw"`, `"beta"` |
+| `inverse_log` | Apply inverse log transform | Boolean |
+
+### Simulation
+
+Defines which simulation outputs to analyze:
+
+```json
+{
+  "simulation": {
+    "field": {
+      "type": {"E.magn": "Magnitude"},
+      "scale_factor": 2
+    },
+    "space_type": "fsaverage.fwhm10",
+    "simulation_types": {
+      "rect_5x7-F3-Fp2": "F3-Fp2 (R5x7)",
+      "circ_1x1-F3-Fp2": "F3-Fp2 (C1)"
+    },
+    "exclusion": [],
+    "paths": {
+      "data": "data_analysis/fsaverage",
+      "subjects": "./data/subject_ids.txt"
+    }
+  }
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `field.type` | Field component to analyze (key = file suffix, value = display name) |
+| `field.scale_factor` | Multiply E-field values (e.g., 2 for 2mA stimulation) |
+| `space_type` | Template space and smoothing |
+| `simulation_types` | Montage configs to include (key = directory name, value = display name) |
+| `paths.data` | Location of per-subject fsaverage data (relative to BASE_DATA_DIR) |
+| `paths.subjects` | Subject list file |
+
+### Network
+
+Defines parcellation scheme:
+
+```json
+{
+  "network": {
+    "annotation_surface": "pial",
+    "networks_to_plot_dist": ["Default", "Cont"],
+    "atlas": "Schaefer2018_500Parcels_17Networks_order",
+    "combine_same_nets": true,
+    "paths": {
+      "atlas": "data_analysis/schaefer2018/fsaverage/label",
+      "mappings": "./config/3-statistics/network_mappings"
+    }
+  }
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `atlas` | Parcellation scheme name |
+| `combine_same_nets` | Merge sub-networks (e.g., Default_A + Default_B into Default) |
+| `networks_to_plot_dist` | Networks for detailed distribution plots |
+| `paths.atlas` | Location of annotation files |
+| `paths.mappings` | Directory containing network mapping JSONs |
+
+## GLM Configuration
+
+GLM-specific section added to the common sections:
+
+```json
+{
+  "glm": {
+    "regressors": {
+      "thickness": "Cortical Thickness",
+      "pial_lgi": "Local Gyrification Index",
+      "sulc": "Sulcal Depth",
+      "area": "Cortical Surface Area",
+      "csf_thickness": "CSF Thickness",
+      "skull_thickness": "Skull Thickness",
+      "skin_thickness": "Skin Thickness"
+    },
+    "interactions": [
+      ["thickness", "csf_thickness"],
+      ["thickness", "area"],
+      ["thickness", "sulc", "pial_lgi"],
+      ["skull_thickness", "csf_thickness"],
+      ["skin_thickness", "skull_thickness"]
     ],
-    "covariates": ["age", "sex"]
-  },
-  "model": {
-    "formula": "Emagn ~ thickness + lgi + (1|subject)",
-    "interactions": ["age:thickness"],
-    "random_effects": "(1|subject)"
-  },
-  "output": {
-    "directory": "./results/glm/",
-    "save_coefficients": true,
-    "save_residuals": false
+    "extra_terms": [
+      "(1 | network:parcel)",
+      "(1 | network)"
+    ],
+    "z_threshold": 1.96,
+    "z_scale_limit": 5,
+    "paths": {
+      "results": "data_analysis/pub_subj_map/statistical_maps"
+    },
+    "within": {
+      "scale_vars": true,
+      "paths": {
+        "results": "data_analysis/pub_subj_map/statistical_maps/within"
+      },
+      "terms": [
+        "thickness", "pial_lgi", "sulc", "area",
+        "csf_thickness", "skull_thickness", "skin_thickness",
+        "thickness:csf_thickness", "thickness:area",
+        "thickness:sulc", "thickness:pial_lgi",
+        "thickness:pial_lgi:sulc", "pial_lgi:sulc",
+        "csf_thickness:skull_thickness",
+        "skull_thickness:skin_thickness"
+      ]
+    }
   }
 }
 ```
 
 ### GLM Options
 
-| Section | Field | Description |
-|---------|-------|-------------|
-| `analysis` | `type` | Analysis type (`"glm"`) |
-| `analysis` | `scope` | `"within"` or `"across"` subjects |
-| `data` | `dependent_variable` | Field output to model |
-| `data` | `regressors` | Anatomical predictors |
-| `data` | `covariates` | Demographic covariates |
-| `model` | `formula` | lme4 formula syntax |
-| `model` | `interactions` | Interaction terms |
-| `model` | `random_effects` | Random effects structure |
-
-## Network Configuration
-
-### Example
-
-```json
-{
-  "analysis": {
-    "type": "network",
-    "level": "network"
-  },
-  "parcellation": {
-    "atlas": "schaefer",
-    "n_parcels": 100,
-    "n_networks": 7,
-    "mapping_file": "config/3-statistics/network_mappings/schaefer_100_7.json"
-  },
-  "montage": {
-    "name": "F3-Fp2",
-    "field_component": "Emagn"
-  },
-  "metrics": {
-    "aggregate": ["mean", "std", "max", "median"],
-    "normalize": true
-  },
-  "output": {
-    "directory": "./results/networks/",
-    "format": "csv"
-  }
-}
-```
-
-### Network Options
-
-| Section | Field | Description |
-|---------|-------|-------------|
-| `parcellation` | `atlas` | Atlas name (`"schaefer"`, `"yeo"`, `"kong"`) |
-| `parcellation` | `n_parcels` | Number of parcels (100, 500) |
-| `parcellation` | `n_networks` | Network resolution (7, 17) |
-| `parcellation` | `mapping_file` | Path to parcel-network mapping |
-| `montage` | `name` | Electrode montage identifier |
-| `montage` | `field_component` | Field output type |
-| `metrics` | `aggregate` | Summary statistics to compute |
-
-## PCA Configuration
-
-### Example
-
-```json
-{
-  "analysis": {
-    "type": "pca"
-  },
-  "features": {
-    "anatomical": [
-      "cortical_thickness",
-      "lgi",
-      "csf_thickness",
-      "skull_thickness",
-      "scalp_thickness",
-      "surface_area"
-    ],
-    "scale": true,
-    "center": true
-  },
-  "components": {
-    "n_components": 5,
-    "rotation": "varimax"
-  },
-  "output": {
-    "directory": "./results/pca/",
-    "save_loadings": true,
-    "save_scores": true
-  }
-}
-```
-
-### PCA Options
-
-| Section | Field | Description |
-|---------|-------|-------------|
-| `features` | `anatomical` | Features to include in PCA |
-| `features` | `scale` | Standardize to unit variance |
-| `features` | `center` | Mean-center features |
-| `components` | `n_components` | Components to extract |
-| `components` | `rotation` | Optional rotation method |
+| Field | Description |
+|-------|-------------|
+| `regressors` | Fixed effects (key = variable name, value = display name) |
+| `interactions` | Interaction terms as arrays of variable names |
+| `extra_terms` | Random effects in lme4 syntax |
+| `z_threshold` | Significance threshold (1.96 for p<0.05) |
+| `z_scale_limit` | Maximum z-value for color scale |
+| `within.scale_vars` | Z-score standardize predictors |
+| `within.terms` | Specific terms to extract from within-montage models |
 
 ## Network Mapping Files
 
-Mapping files define parcel-to-network assignments:
+Network mapping files in `config/3-statistics/network_mappings/` define network display names and exclusions:
 
 ```json
 {
-  "atlas": "schaefer_100_7",
-  "parcels": {
-    "1": {"name": "LH_Vis_1", "network": "Visual"},
-    "2": {"name": "LH_Vis_2", "network": "Visual"},
-    "...": "..."
+  "network_names_map": {
+    "Cont": "Executive Control",
+    "Default": "Default Mode",
+    "DorsAttn": "Dorsal Attention",
+    "SalVentAttn": "Ventral Attention",
+    "SomMot": "Somato-Motor",
+    "Vis": "Visual",
+    "Limbic": "Limbic"
   },
-  "networks": {
-    "Visual": {"color": "#781286", "parcels": [1, 2, 3, ...]},
-    "Somatomotor": {"color": "#4682B4", "parcels": [...]},
-    "...": "..."
-  }
+  "exclusion": ["Background+FreeSurfer"]
 }
 ```
+
+Available mapping files:
+
+| File | Description |
+|------|-------------|
+| `Schaefer2018_100Parcels_7Networks_order.json` | 100 parcels, 7 networks |
+| `Schaefer2018_100Parcels_Kong2022_17Networks_order.json` | 100 parcels, 17 networks |
+| `Schaefer2018_500Parcels_7Networks_order.json` | 500 parcels, 7 networks |
+| `Yeo2011_7Networks.json` | Yeo 7-network parcellation |
 
 ## See Also
 

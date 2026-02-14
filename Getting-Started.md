@@ -154,11 +154,12 @@ Test the pipeline with a minimal example:
 
 ```bash
 # Validate the simulation config
+cd src/2-analysis/3-simulation
 poetry run python -c "
-from src.analysis.simulation.models import SimulationSettings
+from models import SimulationSettings
 import json
 
-with open('config/3-simulation/sim_settings_publication.json') as f:
+with open('../../../config/3-simulation/sim_settings_publication.json') as f:
     config = json.load(f)
 
 settings = SimulationSettings(**config['simulation'])

@@ -12,61 +12,92 @@ Simulation settings control the SimNIBS-based electric field computations. Confi
 
 ```json
 {
-  "montages": [
-    {
-      "name": "F3-Fp2",
-      "anode": {
-        "center": "F3",
-        "size": [50, 50],
-        "current": 2.0
+  "simulation": {
+    "sim_type": "single",
+    "cpus": 5,
+    "fields": "eEjJ",
+    "output_path": "simulations/",
+    "map_to_surface": true,
+    "map_to_fsaverage": false,
+    "electrodes": [
+      [
+        {
+          "name": "F3",
+          "type": ["rect_5x7", "circ_1x1", "circ_5x5"],
+          "current": 1,
+          "y_direction": "CPz"
+        },
+        {
+          "name": "Fp2",
+          "type": ["rect_5x7", "circ_1x1", "circ_5x5"],
+          "current": -1,
+          "y_direction": "Fp1"
+        }
+      ]
+    ],
+    "electrode_settings": [
+      {
+        "type": "circ_1x1",
+        "shape": "ellipse",
+        "dimensions": [10, 10],
+        "thickness": [1, 1]
       },
-      "cathode": {
-        "center": "Fp2",
-        "size": [50, 50],
-        "current": -2.0
+      {
+        "type": "circ_5x5",
+        "shape": "ellipse",
+        "dimensions": [50, 50],
+        "thickness": [1, 1]
+      },
+      {
+        "type": "rect_5x7",
+        "shape": "rect",
+        "dimensions": [50, 70],
+        "thickness": [1, 1]
       }
-    }
-  ],
-  "outputs": {
-    "field_components": ["Emagn", "Enorm"],
-    "surfaces": ["central", "pial"],
-    "format": "mgz"
-  },
-  "processing": {
-    "smooth_fwhm": 10,
-    "template": "fsaverage"
+    ]
   }
 }
 ```
 
 ## Configuration Options
 
-### Montages
+### Top-Level Settings
 
 | Field | Description | Type | Example |
 |-------|-------------|------|---------|
-| `name` | Montage identifier | string | `"F3-Fp2"` |
-| `anode.center` | Anode position (10-20 system) | string | `"F3"` |
-| `anode.size` | Electrode dimensions [mm] | array | `[50, 50]` |
-| `anode.current` | Current intensity [mA] | number | `2.0` |
-| `cathode.center` | Cathode position | string | `"Fp2"` |
-| `cathode.size` | Electrode dimensions [mm] | array | `[50, 50]` |
-| `cathode.current` | Current intensity [mA] | number | `-2.0` |
+| `sim_type` | Simulation type | string | `"single"` |
+| `cpus` | Number of CPUs for parallel processing | integer | `5` |
+| `fields` | Field components to compute | string | `"eEjJ"` (E-field and current density) |
+| `output_path` | Output directory for simulation results | string | `"simulations/"` |
+| `map_to_surface` | Map fields to cortical surface | boolean | `true` |
+| `map_to_fsaverage` | Project fields to fsaverage template | boolean | `false` |
 
-### Outputs
+### Electrode Definitions
 
-| Field | Description | Values |
-|-------|-------------|--------|
-| `field_components` | Electric field outputs | `"Emagn"` (magnitude), `"Enorm"` (normal), `"Etang"` (tangential) |
-| `surfaces` | Surfaces to extract | `"central"`, `"pial"`, `"white"` |
-| `format` | Output file format | `"mgz"`, `"gii"`, `"nii"` |
+Each montage is an array of electrode definitions (anode + cathode pairs):
 
-### Processing
+| Field | Description | Type | Example |
+|-------|-------------|------|---------|
+| `name` | Electrode position (10-20 system) | string | `"F3"` |
+| `type` | Electrode shape type(s) | string or array | `["rect_5x7", "circ_1x1"]` |
+| `current` | Current intensity in mA (positive = anode) | number | `1` |
+| `y_direction` | Reference position for electrode orientation | string | `"CPz"` |
 
-| Field | Description | Default |
-|-------|-------------|---------|
-| `smooth_fwhm` | Smoothing kernel FWHM [mm] | `10` |
-| `template` | Template space | `"fsaverage"` |
+**Notes:**
+- `type` can be a single string or an array to run multiple electrode shapes per montage
+- Sum of currents across electrodes in a montage must equal 0
+- `y_direction` defines the orientation of the electrode using another EEG position
+
+### Electrode Settings
+
+Each entry in `electrode_settings` defines the physical properties of an electrode type:
+
+| Field | Description | Type | Example |
+|-------|-------------|------|---------|
+| `type` | Electrode type identifier | string | `"rect_5x7"` |
+| `shape` | Electrode geometry | string | `"rect"` or `"ellipse"` |
+| `dimensions` | Size in mm [width, height] or [d1, d2] | array | `[50, 70]` |
+| `thickness` | [electrode, gel] thickness in mm | array | `[1, 1]` |
 
 ## Electrode Positions
 
@@ -106,3 +137,4 @@ sbatch --array=1-100%10 src/hpc/simulation_array.sh
 
 - [Pipeline Overview](Pipeline-Overview) - Overall workflow
 - [Analysis Configs](Analysis-Configs) - Statistical analysis configuration
+- [Python Modules](Python-Modules) - Simulation code reference

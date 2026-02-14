@@ -14,13 +14,13 @@ R code is located in `src/3-statistics/` and handles all statistical analysis, v
 
 JSON configuration parsing with path resolution.
 
-#### `parse_settings(config_path, base_dir)`
+#### `parse_settings(json_path, base_dir)`
 
 Parse JSON configuration file and resolve paths.
 
 **Parameters:**
-- `config_path` (character): Path to JSON configuration file
-- `base_dir` (character): Base directory for path resolution
+- `json_path` (character): Path to JSON configuration file
+- `base_dir` (character): Base directory for path resolution (optional)
 
 **Returns:**
 - `list`: Parsed configuration with resolved paths
@@ -31,17 +31,41 @@ source("common/settings_parser.r")
 settings <- parse_settings("config/analysis.json", "/data/study/")
 ```
 
+#### `parse_cli_args(min_args, max_args, arg_names)`
+
+Parse and validate command-line arguments.
+
+#### `resolve_path(base_dir, path)`
+
+Resolve paths according to `./` prefix convention.
+
+#### `read_subjects(subject_path)`
+
+Read subject IDs from a text file.
+
+#### `get_cortex_node_ids(fsaverage_path, hemisphere)`
+
+Get cortical vertex indices from fsaverage template.
+
 ### `functions.r`
 
 Shared utility functions.
 
-#### `compress_pdf(input_path, output_path)`
+#### `compress_pdf_file(pdf_path)`
 
 Compress PDF files using Ghostscript.
 
-#### `setup_fsbrain()`
+#### `build_glm_equation(dep_variable, ...)`
 
-Initialize fsbrain visualization settings.
+Build lme4 formula string from regressors, interactions, and random effects.
+
+#### `save_plot_multiple_formats(plot, filename, output_paths, ...)`
+
+Save a ggplot to multiple output formats (PDF, PNG).
+
+#### `extract_network_info(net_names, prefix)`
+
+Parse network and sub-network names from parcellation labels.
 
 ---
 
@@ -49,39 +73,57 @@ Initialize fsbrain visualization settings.
 
 **Location**: `src/3-statistics/glm/`
 
-### `main.r`
+### `calculations.r`
 
-Entry point for GLM analysis.
+Core GLM computation functions.
 
-#### `run_glm_analysis(settings, hemisphere, sim_type, scope)`
+#### `load_glm_subject_data(subjects, config, hemisphere, simulation_type)`
 
-Execute GLM analysis pipeline.
-
-**Parameters:**
-- `settings` (list): Parsed configuration
-- `hemisphere` (character): "lh" or "rh"
-- `sim_type` (character): "Emagn" or "Enorm"
-- `scope` (character): "within" or "across"
-
-### `model_fitting.r`
-
-Model fitting functions.
-
-#### `fit_vertex_lmer(data, formula, vertex_idx)`
-
-Fit mixed-effects model at a single vertex.
+Load per-subject surface data for GLM analysis.
 
 **Parameters:**
-- `data` (data.frame): Subject data
-- `formula` (character): lme4 formula
-- `vertex_idx` (integer): Vertex index
+- `subjects` (character vector): Subject IDs
+- `config` (list): Parsed configuration
+- `hemisphere` (character): `"lh"` or `"rh"`
+- `simulation_type` (character): Montage config name (e.g., `"rect_5x7-F3-Fp2"`)
 
-**Returns:**
-- `lmerMod`: Fitted model object
+#### `run_parallel_glm_analysis(glm_data_list, config, annotation, ...)`
 
-#### `extract_coefficients(model, contrast)`
+Run mixed-effects models in parallel across vertices.
 
-Extract coefficients and statistics from fitted model.
+#### `combine_parallel_glm_results(results_list)`
+
+Combine results from parallel GLM runs.
+
+### `functions.r`
+
+GLM-specific utility functions.
+
+#### `calculate_subject_glm(subject_index, sub_data, regressors, ...)`
+
+Fit mixed-effects model for a single subject/vertex.
+
+#### `extract_glm_coefficients(glm_model)`
+
+Extract coefficients and statistics from a fitted lmer model.
+
+#### `rescale_glm_coefficients(glm_results, glm_data_list, valid_net_ids, ...)`
+
+Rescale GLM coefficients back to original units.
+
+#### `calculate_feature_importance(glm_results, hemispheres, glm_terms, ...)`
+
+Compute relative importance of each predictor.
+
+### `plots.r`
+
+#### `create_feature_importance_heatmap(...)`
+
+Generate heatmap of feature importance across montages.
+
+#### `create_hierarchical_heatmap(z_mat, montage_meta, anno_colors, ...)`
+
+Create hierarchically clustered heatmap of z-statistics.
 
 ---
 
@@ -89,42 +131,55 @@ Extract coefficients and statistics from fitted model.
 
 **Location**: `src/3-statistics/networks/`
 
-### `main.r`
+### `calculations.r`
 
-Entry point for network analysis (804 lines).
+Network-level computation functions.
 
-#### `run_network_analysis(settings, subjects, level)`
+#### `load_network_subject_data(subjects, config, simulation, hemisphere, ...)`
 
-Execute network-level analysis.
+Load per-subject data aggregated at network level.
 
-**Parameters:**
-- `settings` (list): Parsed configuration
-- `subjects` (character vector): Subject IDs
-- `level` (character): "network" or "node"
+#### `load_network_node_subject_data(subjects, config, simulation, hemisphere, ...)`
 
-### `parcellation.r`
+Load per-subject data at parcel (node) level.
 
-Atlas-based parcellation functions.
+#### `run_network_statistical_tests(data_df_hist, ...)`
 
-#### `load_atlas_labels(atlas_name, hemisphere)`
+Run statistical tests comparing networks and montages.
 
-Load parcellation labels from atlas.
+### `functions.r`
 
-**Parameters:**
-- `atlas_name` (character): Atlas identifier
-- `hemisphere` (character): "lh" or "rh"
+Network-specific utility functions.
 
-**Returns:**
-- `integer vector`: Parcel labels per vertex
+#### `load_network_mapping(mappings_path, atlas, combine_nets)`
 
-#### `aggregate_to_parcels(data, labels, fun)`
+Load network-to-parcel mapping from JSON configuration.
 
-Aggregate vertex data to parcel level.
+#### `create_node_list(annotation, network_selection, network_name_map)`
 
-**Parameters:**
-- `data` (numeric matrix): Vertex x subject data
-- `labels` (integer vector): Parcel labels
-- `fun` (function): Aggregation function (mean, median, etc.)
+Create a list of nodes (parcels) with network assignments.
+
+#### `calculate_network_stats(subject_data, annotation, region_labels, ...)`
+
+Compute summary statistics per network.
+
+#### `calculate_node_stats(subject_data, annotation, region_labels, ...)`
+
+Compute summary statistics per parcel.
+
+### `plots.r`
+
+#### `create_network_boxplot(individual_df, ...)`
+
+Generate box plots of E-field distribution per network.
+
+#### `create_network_barplot(data_df, ...)`
+
+Generate bar plots with error bars per network.
+
+#### `add_network_annotations(plt, image_df, hemispheres, ...)`
+
+Add brain surface annotation images to network plots.
 
 ---
 
@@ -132,60 +187,63 @@ Aggregate vertex data to parcel level.
 
 **Location**: `src/3-statistics/pca/`
 
-### `main.r`
+### `calculations.r`
 
-Entry point for PCA analysis.
+PCA computation functions.
 
-#### `run_pca_analysis(settings)`
+#### `run_pca_analysis_pipeline(df_bvalues, age_df, gender_df, subjects)`
 
-Execute PCA on anatomical features.
+Execute the full PCA pipeline: demographic regression, residual computation, PCA decomposition.
 
-### `pca_computation.r`
+#### `load_demographics_data(csv_path, subjects)`
 
-Core PCA functions.
+Load and filter demographic data for PCA analysis.
 
-#### `compute_pca(data, n_components, scale, center)`
+#### `load_parcel_averages(parcel_averages_path)`
 
-Perform principal component analysis.
+Load pre-computed parcel averages for correlation analysis.
 
-**Parameters:**
-- `data` (data.frame): Feature matrix
-- `n_components` (integer): Number of components
-- `scale` (logical): Standardize features
-- `center` (logical): Mean-center features
+#### `run_pca_correlation_analysis(pca_result, parcel_averages, ...)`
 
-**Returns:**
-- `prcomp`: PCA result object
+Compute correlations between PC scores and morphological features.
 
-#### `get_loadings(pca_result)`
+### `functions.r`
 
-Extract feature loadings matrix.
+PCA-specific utility functions.
 
-#### `get_scores(pca_result)`
+#### `calculate_demographic_residuals(df_full)`
 
-Extract subject scores.
+Regress out age and gender effects from E-field data.
 
----
+#### `prepare_pca_input(residual_summary, metric)`
 
-## Visualization Functions
+Prepare the residual matrix for PCA decomposition.
 
-### `plot_surface_stat(stat_map, hemisphere, colormap, range)`
+#### `run_pca(input_matrix, center, scale)`
 
-Plot statistical map on fsaverage surface.
+Execute PCA using `prcomp()`.
 
-**Parameters:**
-- `stat_map` (numeric vector): Vertex values
-- `hemisphere` (character): "lh" or "rh"
-- `colormap` (character): Color scheme
-- `range` (numeric vector): Value range [min, max]
+#### `save_pca_results(pca_result, output_dir, settings_id, n_components)`
 
-### `plot_network_heatmap(data, networks, metrics)`
+Save PCA rotation, scores, variance, and centering parameters.
 
-Create network x metric heatmap.
+#### `calculate_pca_correlations(pca_scores, variable_data, ...)`
 
-### `plot_scree(pca_result)`
+Compute Spearman correlations between PC scores and anatomical features.
+
+### `plots.r`
+
+#### `create_pca_biplot(pca_result, parcel_meta_clean, comp_1, comp_2, ...)`
+
+Generate PCA biplot with network-colored parcels and montage loading vectors.
+
+#### `create_scree_plot(pca_result, n_components, ...)`
 
 Generate scree plot of variance explained.
+
+#### `create_pca_correlation_heatmap(cor_results, pc_names, ...)`
+
+Create heatmap of PC-morphology correlations.
 
 ---
 

@@ -90,7 +90,7 @@ Rscript networks/main.r \
   "network": {
     "annotation_surface": "pial",
     "networks_to_plot_dist": ["Default", "Cont"],
-    "atlas": "Schaefer2018_500Parcels_17Networks_order",
+    "atlas": "Schaefer2018_100Parcels_7Networks_order",
     "combine_same_nets": true,
     "paths": {
       "atlas": "data_analysis/schaefer2018/fsaverage/label",
@@ -98,14 +98,16 @@ Rscript networks/main.r \
     }
   },
   "simulation": {
-    "field": {
-      "type": {"E.magn": "Magnitude"},
-      "scale_factor": 2
-    },
+    "field": {"E.magn": "Magnitude"},
+    "field_scale_factor": 2,
     "space_type": "fsaverage.fwhm10",
     "simulation_types": {
       "rect_5x7-F3-Fp2": "F3-Fp2 (R5x7)",
       "circ_1x1-F3-Fp2": "F3-Fp2 (C1)"
+    },
+    "paths": {
+      "data": "data_analysis/fsaverage",
+      "subjects": "./data/subject_ids.txt"
     }
   }
 }
@@ -118,25 +120,28 @@ Rscript networks/main.r \
 | `network.atlas` | Parcellation scheme | Atlas name string |
 | `network.combine_same_nets` | Merge sub-networks | Boolean (Default_A + Default_B → Default) |
 | `network.networks_to_plot_dist` | Networks for detailed plots | Array of network names |
-| `simulation.field.scale_factor` | Current scaling | Multiply E-field (e.g., 2 for 2mA) |
+| `simulation.field_scale_factor` | Current scaling | Multiply E-field (e.g., 2 for 2mA) |
 
 ## Network Mappings
 
-Network mappings define the parcellation structure:
+Network mapping files define display names for network abbreviations and exclusion rules:
 
 ```json
-// config/3-statistics/network_mappings/Schaefer2018_500Parcels_7Networks_order.json
 {
-  "Visual": {
-    "subnetworks": ["Vis"],
-    "parcels": ["LH_Vis_1", "LH_Vis_2", ..., "RH_Vis_n"]
+  "network_names_map": {
+    "Cont": "Executive Control",
+    "Default": "Default Mode",
+    "DorsAttn": "Dorsal Attention",
+    "SalVentAttn": "Ventral Attention",
+    "SomMot": "Somato-Motor",
+    "Vis": "Visual",
+    "Limbic": "Limbic"
   },
-  "Default": {
-    "subnetworks": ["Default"],
-    "parcels": ["LH_Default_Par_1", "LH_Default_PFC_1", ...]
-  }
+  "exclusion": ["Background+FreeSurfer"]
 }
 ```
+
+Network assignment is derived from the Schaefer annotation file labels (e.g., `LH_Default_PFC_1` belongs to the `Default` network). The mapping file translates abbreviated network names to full display names.
 
 ## Output
 
