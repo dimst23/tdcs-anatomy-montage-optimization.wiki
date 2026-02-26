@@ -141,11 +141,16 @@ If you use this code or data, please cite both the publication and the software:
 
 ### Publication
 ```bibtex
-@article{stoupis2025anatomy,
-  title={Anatomy-informed recommendations for electrode montage and shape
-         in electrical stimulation methods: A tDCS case study},
-  author={Stoupis, Dimitrios and Assecondi, Sara},
-  year={2025}
+@article{Stoupis2026,
+  title = {Anatomy-informed recommendations for electrode montage and shape in electrical stimulation methods: A tDCS case study},
+  ISSN = {1741-2552},
+  url = {http://dx.doi.org/10.1088/1741-2552/ae4a4e},
+  DOI = {10.1088/1741-2552/ae4a4e},
+  journal = {Journal of Neural Engineering},
+  publisher = {IOP Publishing},
+  author = {Stoupis,  Dimitrios and Assecondi,  Sara},
+  year = {2026},
+  month = feb 
 }
 ```
 
